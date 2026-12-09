@@ -64,7 +64,7 @@ def format_episode_number(value):
 
 st.set_page_config(page_title="Head-to-head results", layout="centered")
 st.title("Head-to-head results")
-st.write("Choose two contestants to see who has won when they met.")
+st.write("Choose two contestants to see their H2H record.")
 
 if st.button("Refresh from Google Sheets"):
     load_data.clear()
@@ -125,7 +125,7 @@ for winner in meetings["Winner"].iloc[::-1]:
 
 st.success(
     f"Current streak: {streak_winner} "
-    f"({streak_length} consecutive meeting{'s' if streak_length != 1 else ''})"
+    f"({streak_length} consecutive win{'s' if streak_length != 1 else ''})"
 )
 
 rows = []
