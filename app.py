@@ -90,7 +90,7 @@ def longest_streak(meetings, player):
 
 st.set_page_config(page_title="Head-to-head results", layout="centered")
 st.title("Head-to-head results")
-st.write("Choose two contestants to see who has won when they met.")
+st.write("Choose two contestants to see their H2H record.")
 
 if st.button("Refresh from Google Sheets"):
     load_data.clear()
@@ -135,7 +135,7 @@ wins_second = int((meetings["Winner"] == second).sum())
 m1, m2, m3 = st.columns(3)
 m1.metric(first, f"{wins_first} wins")
 m2.metric(second, f"{wins_second} wins")
-m3.metric("Meetings", len(meetings))
+m3.metric("Episodes", len(meetings))
 
 if meetings.empty:
     st.info(f"{first} and {second} have no recorded meetings.")
@@ -151,7 +151,7 @@ for winner in meetings["Winner"].iloc[::-1]:
 
 st.success(
     f"Current streak: {streak_winner} "
-    f"({streak_length} consecutive meeting{'s' if streak_length != 1 else ''})"
+    f"({streak_length} consecutive win{'s' if streak_length != 1 else ''})"
 )
 
 for player in (first, second):
